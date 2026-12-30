@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>简单 WebGIS</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    #map { width: 100%; height: 100vh; }
+    #panel {
+      position: absolute; top: 16px; left: 16px; z-index: 10;
+      width: 240px; padding: 14px 16px; border-radius: 10px;
+      background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.16);
+      font-size: 13px; color: #222;
+    }
+    h1 { margin: 0 0 10px; font-size: 16px; }
+    .row { display: flex; gap: 8px; margin-bottom: 8px; }
+    button {
+      flex: 1; padding: 7px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+      background: #f6f8fa; cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #eaeef2; }
+    button.active { background: #1677ff; border-color: #1677ff; color: #fff; }
+    #info { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; line-height: 1.7; color: #555; }
+    b { color: #1677ff; }
+  </style>
+  <!-- 1. 先配置代理（前端不暴露 key） -->
+  <script>
+    window._TMapSecurityConfig = {
+      serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+    };
+  </script>
+  <!-- 2. 加载官方 SDK，不带 key 参数 -->
+  <script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body>
+  <div id="panel">
+    <h1>简单 WebGIS</h1>
+    <div class="row">
+      <button id="btnDraw" class="active">点击地图打点</button>
+      <button id="btnClear">清空</button>
+    </div>
+    <div id="info">点数：<b id="count">0</b>　总距离：<b id="dist">0</b> km<br>中心：<span id="center">-</span><br>缩放：<span id="zoom">-</span></div>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    // 初始化地图（GCJ-02 坐标，北京）
+    const map = new TMap.Map('map', {
+      zoom: 11,
+      center: new TMap.LatLng(39.984104, 116.307503),
+    });
+
+    // 图标：内联 SVG，不依赖外部图片
+    const icon = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">' +
+      '<path d="M14 1C7 1 2 6 2 13c0 9 12 22 12 22s12-13 12-22C26 6 21 1 14 1z" fill="#1677ff" stroke="#fff" stroke-width="2"/>' +
+      '<circle cx="14" cy="13" r="4" fill="#fff"/></svg>'
+    );
+
+    // 点图层与线图层
+    const markerLayer = new TMap.MultiMarker({
+      map,
+      styles: { pin: new TMap.MarkerStyle({ width: 28, height: 36, anchor: { x: 14, y: 36 }, src: icon }) },
+      geometries: [],
+    });
+    const lineLayer = new TMap.MultiPolyline({
+      map,
+      styles: { route: new TMap.PolylineStyle({ color: '#1677ff', width: 4, borderWidth: 1, borderColor: '#fff' }) },
+      geometries: [],
+    });
+
+    let points = [];
+    let drawing = true;
+
+    function updateLayers() {
+      markerLayer.setGeometries(points.map((p, i) => ({
+        id: String(i), styleId: 'pin', position: p,
+      })));
+      lineLayer.setGeometries(points.length > 1 ? [{
+        id: 'route', styleId: 'route', paths: points,
+      }] : []);
+      document.getElementById('count').textContent = points.length;
+      document.getElementById('dist').textContent = totalDistance(points).toFixed(2);
+    }
+
+    // Haversine 球面距离（km）
+    function distance(a, b) {
+      const R = 6371, rad = Math.PI / 180;
+      const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+      const h = Math.sin(dLat / 2) ** 2 +
+        Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    function totalDistance(pts) {
+      let sum = 0;
+      for (let i = 1; i < pts.length; i++) sum += distance(pts[i - 1], pts[i]);
+      return sum;
+    }
+
+    // 点击地图打点
+    map.on('click', (evt) => {
+      if (!drawing) return;
+      points.push(evt.latLng);
+      updateLayers();
+    });
+
+    // 同步显示中心点与缩放级别
+    function updateStatus() {
+      const c = map.getCenter();
+      document.getElementById('center').textContent = c.lat.toFixed(4) + ', ' + c.lng.toFixed(4);
+      document.getElementById('zoom').textContent = map.getZoom();
+    }
+    map.on('center_changed', updateStatus);
+    map.on('zoom_changed', updateStatus);
+    updateStatus();
+
+    document.getElementById('btnDraw').onclick = (e) => {
+      drawing = !drawing;
+      e.target.classList.toggle('active', drawing);
+      e.target.textContent = drawing ? '点击地图打点' : '打点已暂停';
+    };
+    document.getElementById('btnClear').onclick = () => {
+      points = [];
+      updateLayers();
+    };
+  </script>
+</body>
+</html>

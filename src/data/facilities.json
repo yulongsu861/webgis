@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "name": "中关村便民服务站",
+        "type": "便民服务站",
+        "population": 18600,
+        "address": "海淀区中关村大街27号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3164,
+          39.9834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "name": "五道口社区医疗点",
+        "type": "社区医疗点",
+        "population": 12400,
+        "address": "海淀区成府路28号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3383,
+          39.9927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "name": "上地政务服务点",
+        "type": "政务服务点",
+        "population": 9800,
+        "address": "海淀区上地信息路19号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3025,
+          40.0482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "name": "西二旗警务站",
+        "type": "警务站",
+        "population": 7600,
+        "address": "海淀区西二旗大街12号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3053,
+          40.0568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "name": "国贸便民服务站",
+        "type": "便民服务站",
+        "population": 24300,
+        "address": "朝阳区建国门外大街1号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4611,
+          39.9087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "name": "望京社区医疗点",
+        "type": "社区医疗点",
+        "population": 15200,
+        "address": "朝阳区望京街10号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4725,
+          39.9966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "name": "三里屯政务服务点",
+        "type": "政务服务点",
+        "population": 11800,
+        "address": "朝阳区三里屯路19号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4551,
+          39.9368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "name": "常营警务站",
+        "type": "警务站",
+        "population": 8300,
+        "address": "朝阳区朝阳北路8号",
+        "status": "筹建中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.5673,
+          39.9234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "name": "西单便民服务站",
+        "type": "便民服务站",
+        "population": 20100,
+        "address": "西城区西单北大街110号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3737,
+          39.9103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "name": "德胜门社区医疗点",
+        "type": "社区医疗点",
+        "population": 13500,
+        "address": "西城区德胜门外大街36号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3802,
+          39.9489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "name": "东直门政务服务点",
+        "type": "政务服务点",
+        "population": 14200,
+        "address": "东城区东直门外大街48号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4338,
+          39.9415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "name": "崇文门便民服务站",
+        "type": "便民服务站",
+        "population": 16700,
+        "address": "东城区崇文门外大街16号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4182,
+          39.8991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "name": "丰台科技园政务服务点",
+        "type": "政务服务点",
+        "population": 12900,
+        "address": "丰台区科兴路7号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2864,
+          39.8456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "name": "方庄社区医疗点",
+        "type": "社区医疗点",
+        "population": 14600,
+        "address": "丰台区方庄芳城园一区",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4281,
+          39.8653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "name": "六里桥警务站",
+        "type": "警务站",
+        "population": 9100,
+        "address": "丰台区西三环南路1号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3219,
+          39.8862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "name": "通州运河便民服务站",
+        "type": "便民服务站",
+        "population": 17500,
+        "address": "通州区运河东大街56号",
+        "status": "筹建中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6586,
+          39.9042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 17,
+        "name": "回龙观社区医疗点",
+        "type": "社区医疗点",
+        "population": 19200,
+        "address": "昌平区回龙观东大街338号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3496,
+          40.0731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 18,
+        "name": "亦庄政务服务点",
+        "type": "政务服务点",
+        "population": 11400,
+        "address": "大兴区荣京东街9号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.5068,
+          39.7954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 19,
+        "name": "石景山便民服务站",
+        "type": "便民服务站",
+        "population": 10800,
+        "address": "石景山区石景山路22号",
+        "status": "运营中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2228,
+          39.9064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 20,
+        "name": "顺义空港警务站",
+        "type": "警务站",
+        "population": 8700,
+        "address": "顺义区空港物流园南街",
+        "status": "筹建中"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.5854,
+          40.0579
+        ]
+      }
+    }
+  ]
+}
