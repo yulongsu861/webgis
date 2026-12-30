@@ -9,6 +9,7 @@ import MapView from './components/MapView.vue';
 import CesiumView from './components/CesiumView.vue';
 import FacilityPanel from './components/FacilityPanel.vue';
 import FacilityDetail from './components/FacilityDetail.vue';
+import RoadTopologyView from './components/RoadTopologyView.vue';
 import { GEOSERVER_BASE_URL } from './config/mapConfig';
 import facilitiesMock from './data/facilities.json';
 import {
@@ -20,6 +21,7 @@ const WFS_URL = `${GEOSERVER_BASE_URL}/wfs`;
 const mapRef = ref(null);
 const dataSource = ref('mock'); // mock：本地假数据；geoserver：真实 OGC 服务
 let activeLayerId = null;
+const workspace = ref('facility'); // facility：网点管理；road：路网拓扑检查
 const view3d = ref(false);
 const baseMapId = ref('tdt-vector');
 const mode = ref('pan');
@@ -221,6 +223,11 @@ watch(view3d, async (is3d) => {
   if (!is3d) window.dispatchEvent(new Event('resize'));
 });
 
+watch(workspace, async (ws) => {
+  await nextTick();
+  if (ws === 'facility') window.dispatchEvent(new Event('resize'));
+});
+
 function createMockLayer() {
   const features = new GeoJSON().readFeatures(facilitiesMock, {
     dataProjection: 'EPSG:4326',
@@ -268,6 +275,14 @@ onMounted(() => {
 </script>
 
 <template>
+  <div class="workspace-switch">
+    <button :class="{ active: workspace === 'facility' }" @click="workspace = 'facility'">网点管理</button>
+    <button :class="{ active: workspace === 'road' }" @click="workspace = 'road'">路网质检</button>
+  </div>
+
+  <RoadTopologyView v-if="workspace === 'road'" @status="status = $event" />
+
+  <template v-else>
   <div class="engine-switch">
     <button :class="{ active: !view3d }" @click="view3d = false">2D · OpenLayers</button>
     <button :class="{ active: view3d }" @click="view3d = true">3D · Cesium</button>
@@ -306,9 +321,20 @@ onMounted(() => {
     <span>{{ status }}</span>
     <span>经纬度 {{ pointer.lat }}, {{ pointer.lng }} · 缩放 {{ pointer.zoom }}</span>
   </div>
+  </template>
 </template>
 
 <style scoped>
+.workspace-switch {
+  position: absolute; top: 14px; left: 16px; z-index: 20; display: flex; gap: 4px;
+  padding: 4px; border-radius: 8px; background: rgba(255,255,255,.94);
+  box-shadow: 0 2px 10px rgba(0,0,0,.14);
+}
+.workspace-switch button {
+  padding: 6px 12px; border: none; border-radius: 6px; background: transparent;
+  font-size: 12px; color: #444; cursor: pointer;
+}
+.workspace-switch button.active { background: #1677ff; color: #fff; }
 .engine-switch {
   position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
   z-index: 20; display: flex; gap: 4px; padding: 4px; border-radius: 8px;

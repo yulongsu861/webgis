@@ -50,6 +50,7 @@ cd tools && JAVA_HOME=$(brew --prefix openjdk@21) ./bin/startup.sh
 - **数据编辑**：新增网点（地图选点）、修改属性与位置（拖拽）、删除；GeoServer 模式下通过 WFS-T 写回 Shapefile
 - **服务半径分析**：选 500m / 1km / 3km / 5km 生成 Turf 缓冲区，统计圈内网点数与覆盖人数
 - **3D 视图**：Cesium 加载同一份数据，柱高映射服务人数、按类型着色、点击弹窗与 `flyTo` 定位
+- **路网拓扑检查**（左上角切「路网质检」）：对模拟路网自动检出断头未搭接、重叠路段、自相交、交叉未打节点四类问题，地图高亮、清单定位；支持「一键标定吸附」把断头端点吸附到最近路段投影点上，复查问题数下降
 - **OGC 服务调试**：`src/utils/geoServer.js` 提供 WMS / WFS / WMTS 三类图层工厂
 
 ## 目录结构
@@ -65,9 +66,12 @@ src/
     CesiumView.vue           # Cesium 三维视图
     FacilityPanel.vue        # 统计、搜索筛选、网点列表
     FacilityDetail.vue       # 属性表单、增删改、覆盖分析
+    RoadTopologyView.vue     # 路网质检地图、问题清单、标定吸附
     LayerPanel.vue           # 通用 OGC 图层调试面板
   utils/geoServer.js         # 天地图 WMTS、WMS/WFS/WMTS 工厂、WFS-T 事务
+  utils/topologyCheck.js     # 拓扑检查与端点吸附算法
   data/facilities.json       # 20 个网点的本地假数据（WGS84 GeoJSON）
+  data/roadNetwork.json      # 21 条路段的模拟路网（含 4 类典型拓扑错误）
 ```
 
 ## 核心知识点
@@ -77,6 +81,7 @@ src/
 - **WMS / WFS / WMTS**：WMS 返回服务端现渲染的图片；WFS 返回要素 GeoJSON，可查属性、可 WFS-T 编辑；WMTS 返回预切缓存瓦片，铺图最快但不能查属性。
 - **WFS-T**：`ol/format/WFS.writeTransaction` 生成 Insert/Update/Delete XML，POST 到 `/wfs`；GeoJSON 解析需 `extractGeometryName: true` 拿到 `the_geom`，`Feature.clone()` 不复制 fid，Update 前须 `setId()`。
 - **缓冲分析**：Turf 在 4326 下生成公里缓冲面，转 3857 后用 `intersectsCoordinate` 筛选点要素。
+- **拓扑核查与标定**：用 `pointToLineDistance` 判断端点是否落在 10m 容差内（超出且在 120m 内判断头），用采样点比例判重叠路段，用 `lineIntersect` 检出自相交与交叉未打节点；「标定吸附」用 `nearestPointOnLine` 把断头端点吸附到最近路段投影点，对应交通基础数据质检流程。
 
 ## 踩坑记录
 

@@ -1,0 +1,496 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "id": 1,
+        "name": "中关村南大街",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.975
+          ],
+          [
+            116.316,
+            39.975
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "id": 2,
+        "name": "中关村南大街",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.316,
+            39.975
+          ],
+          [
+            116.322,
+            39.975
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "id": 3,
+        "name": "中关村南大街",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.975
+          ],
+          [
+            116.328,
+            39.975
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "id": 4,
+        "name": "海淀路",
+        "type": "主干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.98
+          ],
+          [
+            116.316,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "id": 5,
+        "name": "海淀路",
+        "type": "主干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.316,
+            39.98
+          ],
+          [
+            116.322,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "id": 6,
+        "name": "海淀路",
+        "type": "主干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.98
+          ],
+          [
+            116.328,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "id": 7,
+        "name": "成府路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.985
+          ],
+          [
+            116.316,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "id": 8,
+        "name": "成府路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.316,
+            39.985
+          ],
+          [
+            116.322,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "properties": {
+        "id": 9,
+        "name": "成府路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.985
+          ],
+          [
+            116.328,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "properties": {
+        "id": 10,
+        "name": "苏州街",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.975
+          ],
+          [
+            116.31,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "id": 11,
+        "name": "苏州街",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.98
+          ],
+          [
+            116.31,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "properties": {
+        "id": 12,
+        "name": "中关村大街",
+        "type": "主干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.316,
+            39.975
+          ],
+          [
+            116.316,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "properties": {
+        "id": 13,
+        "name": "中关村大街",
+        "type": "主干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.316,
+            39.98
+          ],
+          [
+            116.316,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "properties": {
+        "id": 14,
+        "name": "学院路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.975
+          ],
+          [
+            116.322,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "properties": {
+        "id": 15,
+        "name": "学院路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.98
+          ],
+          [
+            116.322,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "properties": {
+        "id": 16,
+        "name": "知春路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.328,
+            39.975
+          ],
+          [
+            116.328,
+            39.98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "properties": {
+        "id": 17,
+        "name": "知春路",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.328,
+            39.98
+          ],
+          [
+            116.328,
+            39.985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "properties": {
+        "id": 18,
+        "name": "海淀路（断头段）",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.322,
+            39.98
+          ],
+          [
+            116.3234,
+            39.9841
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "properties": {
+        "id": 19,
+        "name": "成府路（重复采集）",
+        "type": "次干道",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.31,
+            39.98504
+          ],
+          [
+            116.316,
+            39.98504
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "properties": {
+        "id": 20,
+        "name": "支路（自交）",
+        "type": "支路",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.3175,
+            39.9813
+          ],
+          [
+            116.3205,
+            39.9832
+          ],
+          [
+            116.3175,
+            39.9832
+          ],
+          [
+            116.3205,
+            39.9813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "properties": {
+        "id": 21,
+        "name": "斜穿联络线",
+        "type": "支路",
+        "direction": "双向"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.3084,
+            39.9718
+          ],
+          [
+            116.3302,
+            39.9888
+          ]
+        ]
+      }
+    }
+  ]
+}
